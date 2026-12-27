@@ -1,0 +1,10 @@
+.profile {
+  display: grid;
+  gap: 16px;
+  max-width: 620px;
+  margin: 32px auto;
+}
+.profile a {
+  color: var(--brand);
+  font-weight: 600;
+}

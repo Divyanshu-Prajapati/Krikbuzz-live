@@ -1,0 +1,11 @@
+.badge {
+  width: 46px;
+  height: 50px;
+  filter: drop-shadow(0 3px 5px #0002);
+}
+@media (max-width: 767px) {
+  .badge {
+    width: 31px;
+    height: 34px;
+  }
+}

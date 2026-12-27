@@ -1,0 +1,88 @@
+.strip,
+.balls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.strip {
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  color: #cfdfd9;
+}
+.strip strong {
+  color: white;
+  font-size: 13px;
+}
+.balls {
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.balls b,
+.balls i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #ffffff19;
+  color: white;
+  padding: 0 6px;
+  min-width: 29px;
+  height: 29px;
+  border-radius: 18px;
+  font-size: 13px;
+}
+.balls i {
+  border: 1px dashed #ffffff60;
+  background: none;
+}
+.balls b[data-chip='4'] {
+  background: var(--lime);
+  color: var(--green);
+}
+.balls b[data-chip='6'] {
+  background: #b8a0ff;
+  color: #251451;
+}
+.balls b[data-chip='W'] {
+  background: #ff8492;
+  color: #3a0812;
+}
+@media (max-width: 600px) {
+  .strip {
+    gap: 8px;
+    font-size: 12px;
+    width: 100%;
+  }
+  .balls {
+    gap: 5px;
+  }
+  .balls b,
+  .balls i {
+    min-width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  .strip strong {
+    font-size: 12px;
+    margin-left: auto;
+  }
+}
+@media (max-width: 370px) {
+  .strip {
+    gap: 5px;
+    font-size: 11px;
+  }
+  .strip strong {
+    font-size: 11px;
+  }
+  .balls {
+    gap: 4px;
+  }
+  .balls i,
+  .balls b {
+    min-width: 21px;
+    height: 21px;
+  }
+}

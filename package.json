@@ -1,0 +1,46 @@
+{
+  "name": "krikbuzz",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup": "node backend/scripts/setup.js",
+    "db:migrate": "node backend/scripts/database.js migrate",
+    "db:seed": "node backend/scripts/database.js seed",
+    "admin:create": "node backend/scripts/database.js admin",
+    "dev": "concurrently -k \"node --watch backend/src/server.js\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "node backend/src/server.js",
+    "lint": "eslint backend frontend && node backend/scripts/layout.js",
+    "test": "vitest run backend/tests/unit frontend/src",
+    "test:integration": "vitest run backend/tests/integration --testTimeout=35000",
+    "test:e2e": "playwright test -c frontend/playwright.config.js",
+    "test:realtime": "node backend/scripts/load.js",
+    "test:ai": "node backend/scripts/smoke.js",
+    "test:chat:provider": "node backend/scripts/verifyChat.js",
+    "test:cluster": "node backend/scripts/cluster.js",
+    "doctor:ai": "node backend/scripts/doctor.js",
+    "test:ai:mixed": "node backend/scripts/mixed.js",
+    "ai:local": "node backend/scripts/local.js",
+    "local": "node backend/scripts/local.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@testing-library/react": "^16.3.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.4.0",
+    "jsdom": "^27.1.0",
+    "prettier": "^3.6.2",
+    "supertest": "^7.1.4",
+    "vite": "^7.3.8",
+    "vitest": "^4.0.0"
+  }
+}

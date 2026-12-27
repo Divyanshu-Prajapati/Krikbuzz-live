@@ -1,0 +1,100 @@
+
+> test:realtime
+> node backend/scripts/load.js http://localhost:4000 demo
+
+Window 448 to 477
+{
+  samples: 1500,
+  missing: 0,
+  duplicates: 0,
+  gaps: 0,
+  p50: 7.5,
+  p95: 19.5,
+  p99: 33.5,
+  max: 35.5,
+  maxGap: 2125,
+  minGap: 2036,
+  uncertainty: 2.5,
+  bytes: 2526
+}
+PASS: 5 reconnects followed by live delivery
+
+> test:realtime
+> node backend/scripts/load.js http://localhost:4011 demo http://localhost:4012
+
+Window 15 to 44
+{
+  samples: 1500,
+  missing: 0,
+  duplicates: 0,
+  gaps: 0,
+  p50: 11,
+  p95: 22,
+  p99: 24,
+  max: 26,
+  maxGap: 2161,
+  minGap: 2039,
+  uncertainty: 4.5,
+  bytes: 2075
+}
+PASS: 5 reconnects followed by live delivery
+
+> test:realtime
+> node backend/scripts/load.js http://localhost:4051 demo http://localhost:4052
+
+Window 3 to 32
+{
+  samples: 1500,
+  missing: 0,
+  duplicates: 0,
+  gaps: 0,
+  p50: 15,
+  p95: 195,
+  p99: 442,
+  max: 443,
+  maxGap: 2425,
+  minGap: 2004,
+  uncertainty: 3.5,
+  bytes: 2141
+}
+PASS: 5 reconnects followed by live delivery
+
+> test:cluster
+> node backend/scripts/cluster.js
+
+PASS: first process stopped after 6 surviving stream through 11 reconnected stream through 11 Redis wake signals 30
+> lint
+> eslint backend frontend && node backend/scripts/layout.js
+
+
+> test
+> vitest run backend/tests/unit frontend/src
+
+
+ RUN  v4.1.12 krikbuzz
+
+
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+   Start at  10:40:41
+   Duration  2.54s (transform 265ms, setup 0ms, import 645ms, tests 132ms, environment 1.08s)
+
+
+> test:integration
+> vitest run backend/tests/integration --testTimeout=35000
+
+
+ RUN  v4.1.12 krikbuzz
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  10:40:44
+   Duration  7.29s (transform 854ms, setup 0ms, import 319ms, tests 6.78s, environment 0ms)
+
+  ✓  1 frontend/tests/match.spec.js:7:1 › mobile to desktop, keyboard focus, dark mode and match interactions (5.6s)
+  ✓  2 frontend/tests/match.spec.js:45:1 › signup returns to Predict, simultaneous tabs see new ranks and escaped chat, profile logout (24.6s)
+  ✓  3 frontend/tests/match.spec.js:78:1 › offline reload restores public scorecard then replays without a gap (9.5s)
+  ✓  4 frontend/tests/match.spec.js:99:1 › dictation permission errors leave typed questions available (5.0s)
+  ✓  5 frontend/tests/match.spec.js:114:1 › editable voice transcript and mobile landscape (4.0s)
+  5 passed (52.9s)

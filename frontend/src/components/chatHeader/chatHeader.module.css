@@ -1,0 +1,72 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: var(--radius) var(--radius) 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.bar p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.mark {
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  color: var(--brand);
+  border-radius: 12px;
+  width: 41px;
+  height: 41px;
+}
+.online,
+.offline {
+  display: flex;
+  align-items: center;
+  border-radius: 24px;
+  background: var(--wash);
+  color: var(--brand);
+  margin-left: auto;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 640;
+}
+.online i {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.offline {
+  background: var(--soft);
+  color: var(--muted);
+}
+@container chat (max-width:450px) {
+  .bar {
+    padding: 12px;
+    gap: 8px;
+    top: 40px;
+  }
+  .mark {
+    width: 34px;
+    height: 34px;
+  }
+  .online,
+  .offline {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .bar p {
+    font-size: 11px;
+  }
+}
+@container chat (max-width:300px) {
+  .mark {
+    display: none;
+  }
+}

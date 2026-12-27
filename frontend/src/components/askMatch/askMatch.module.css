@@ -1,0 +1,30 @@
+.chips,
+.form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chips button {
+  border-radius: 22px;
+  background: var(--wash);
+  color: var(--brand);
+  font-weight: 570;
+  font-size: 13px;
+  padding: 11px 14px;
+}
+.form {
+  flex-wrap: nowrap;
+}
+.form input {
+  flex: 1;
+}
+.form button {
+  min-width: 40px;
+  padding: 10px;
+}
+.result {
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--soft);
+  line-height: 1.7;
+}

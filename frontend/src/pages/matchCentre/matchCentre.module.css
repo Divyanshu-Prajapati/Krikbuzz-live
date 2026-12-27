@@ -1,0 +1,136 @@
+.warning {
+  color: var(--error);
+  padding: 12px 0;
+}
+.hidden {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  border-bottom: 1px solid var(--line);
+  margin: 6px 0 23px;
+  padding: 0 5px;
+}
+.tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 60px;
+  padding: 0 5px;
+  color: var(--muted);
+  position: relative;
+  white-space: nowrap;
+}
+.tabs b {
+  display: none;
+}
+.tabs a[aria-current],
+.tabs a:hover {
+  color: var(--brand);
+}
+.tabs a[aria-current]:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--brand);
+  border-radius: 6px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.92fr) minmax(325px, 1fr);
+  gap: 22px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.compact {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .tabs {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .tabs a {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 14px;
+  }
+}
+@media (max-width: 767px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 14px;
+  }
+  .tabs {
+    position: fixed;
+    z-index: 5;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -3px 10px #001f1808;
+    padding: 0 4px env(safe-area-inset-bottom);
+    gap: 0;
+  }
+  .tabs a {
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    padding: 0;
+    min-height: 64px;
+  }
+  .tabs b {
+    display: block;
+    font-weight: 590;
+    font-size: 11px;
+  }
+  .tabs span,
+  .tabs a:nth-child(4) {
+    display: none;
+  }
+  .tabs a svg {
+    width: 20px;
+    height: 20px;
+  }
+  .tabs a[aria-current]:after {
+    bottom: auto;
+    top: 0;
+    left: 20%;
+    right: 20%;
+  }
+  .compact {
+    display: block;
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--green);
+    color: white;
+    z-index: 3;
+    padding: 10px;
+    font-weight: 650;
+    font-size: 13px;
+  }
+}

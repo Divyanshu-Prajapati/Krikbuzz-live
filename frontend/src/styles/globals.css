@@ -1,0 +1,89 @@
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+:focus-visible {
+  outline: 3px solid #439eeb;
+  outline-offset: 3px;
+}
+::selection {
+  background: #ccfa68;
+  color: #072f2a;
+}
+main {
+  width: min(1180px, 94%);
+  margin: 26px auto 64px;
+}
+h1 {
+  font-size: 28px;
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.55px;
+  font-weight: 720;
+}
+h3 {
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+small {
+  font-size: 13px;
+  color: var(--muted);
+}
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+button:enabled:active {
+  transform: translateY(1px);
+}
+input,
+textarea,
+select {
+  padding: 11px 13px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  font-size: 16px;
+  max-width: 100%;
+}
+[role='alert'] {
+  color: var(--error);
+  font-size: 14px;
+}
+@media (max-width: 767px) {
+  main {
+    width: calc(100% - 28px);
+    margin: 14px auto calc(94px + env(safe-area-inset-bottom));
+  }
+  h2 {
+    font-size: 17px;
+  }
+  body {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

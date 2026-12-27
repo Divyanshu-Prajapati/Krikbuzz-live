@@ -1,0 +1,41 @@
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.options button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  min-height: 46px;
+  font-weight: 670;
+  box-shadow: var(--shadow);
+}
+.options button[aria-pressed='true'],
+.options button:enabled:hover {
+  background: var(--wash);
+  border-color: var(--brand);
+  color: var(--brand);
+  opacity: 1;
+}
+.badge {
+  font-weight: 660;
+  font-size: 12px;
+  background: var(--lime);
+  color: #184118;
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+.question {
+  margin-bottom: 3px;
+  font-size: 15px;
+}
+.rank,
+.confirm {
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand);
+  justify-content: center;
+}

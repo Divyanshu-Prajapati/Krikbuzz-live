@@ -1,0 +1,60 @@
+.scroll {
+  overflow: auto;
+  padding: 0 14px 12px;
+}
+.scroll table {
+  width: 100%;
+  font-size: 14px;
+  white-space: nowrap;
+  text-align: right;
+}
+.scroll :is(th, td) {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.scroll th {
+  font-weight: 620;
+}
+.scroll th:first-child {
+  text-align: left;
+}
+.scroll thead {
+  font-size: 12px;
+  color: var(--muted);
+}
+.scroll small {
+  display: block;
+  font-weight: 430;
+  font-size: 12px;
+}
+.scroll tfoot {
+  font-weight: 660;
+}
+.switcher,
+.archive {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  justify-content: space-between;
+}
+.switcher button,
+.archive button {
+  padding: 10px 14px;
+  font-weight: 630;
+  color: var(--brand);
+  border-radius: 10px;
+}
+.switcher button[aria-pressed='true'],
+.archive button {
+  background: var(--wash);
+}
+@media (max-width: 600px) {
+  .scroll {
+    padding: 0 6px 12px;
+  }
+  .scroll :is(th, td) {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+}

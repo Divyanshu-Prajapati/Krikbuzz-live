@@ -1,0 +1,100 @@
+.composer {
+  background: var(--surface);
+  padding: 14px 18px 12px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius) var(--radius);
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}
+.composer > a {
+  width: 100%;
+}
+.field {
+  display: flex;
+  align-items: flex-end;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+}
+.field:focus-within {
+  border-color: var(--brand);
+}
+.reactions {
+  position: relative;
+}
+.smile,
+.send {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 12px;
+}
+.smile {
+  color: var(--muted);
+}
+.smile:hover,
+.smile[aria-expanded='true'] {
+  background: var(--wash);
+  color: var(--brand);
+}
+.send {
+  background: var(--button);
+  color: white;
+}
+.send:disabled {
+  opacity: 0.55;
+}
+.field textarea {
+  resize: none;
+  background: none;
+  flex: 1;
+  min-height: 44px;
+  padding: 11px 4px;
+  border: 0;
+  line-height: 22px;
+  max-height: 115px;
+}
+.field textarea:focus {
+  outline: none;
+}
+.problem,
+.problem button,
+.hint,
+.hint span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.problem {
+  justify-content: space-between;
+  padding: 0 0 10px;
+}
+.problem button {
+  color: var(--brand);
+  padding: 8px;
+  min-height: 44px;
+  font-weight: 640;
+}
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  justify-content: space-between;
+  margin: 7px 4px 0;
+}
+@container chat (max-width:450px) {
+  .composer {
+    padding: 10px 11px;
+  }
+  .hint {
+    font-size: 11px;
+  }
+}
+@media (max-width: 767px) {
+  .composer {
+    bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}

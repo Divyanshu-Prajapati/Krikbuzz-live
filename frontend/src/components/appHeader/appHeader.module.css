@@ -1,0 +1,130 @@
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.header nav,
+.brand,
+.matches,
+.actions,
+.actions > a {
+  display: flex;
+  align-items: center;
+}
+.header nav {
+  width: min(1180px, 94%);
+  margin: auto;
+  height: 72px;
+  gap: 44px;
+}
+.brand {
+  font-weight: 850;
+  letter-spacing: -1.15px;
+  font-size: 24px;
+}
+.brand span {
+  color: var(--brand);
+  margin-left: 4px;
+  font-weight: 720;
+}
+.brand img {
+  margin-right: 9px;
+}
+.matches {
+  font-weight: 570;
+  font-size: 14px;
+  color: var(--muted);
+  gap: 8px;
+  min-height: 44px;
+}
+.actions {
+  margin-left: auto;
+  gap: 18px;
+  font-weight: 620;
+  font-size: 14px;
+}
+.actions span {
+  max-width: 12ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.actions button,
+.actions > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 42px;
+  gap: 6px;
+}
+.actions button {
+  border-radius: 50%;
+  color: var(--muted);
+}
+.actions button:hover {
+  background: var(--soft);
+}
+.matches:hover {
+  color: var(--brand);
+}
+.skip {
+  position: absolute;
+  top: -60px;
+  left: 10px;
+  padding: 10px;
+  background: var(--surface);
+  z-index: 10;
+}
+.skip:focus {
+  top: 4px;
+}
+@media (max-width: 767px) {
+  .header nav {
+    width: calc(100% - 28px);
+    height: 60px;
+    gap: 10px;
+  }
+  .matches {
+    margin-left: auto;
+    justify-content: center;
+    width: 32px;
+  }
+  .matches span,
+  .actions span,
+  .actions > a:first-child:not(:last-child) {
+    display: none;
+  }
+  .actions {
+    gap: 5px;
+    margin-left: 0;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+    margin-right: 6px;
+  }
+  .actions > a {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .actions > a svg {
+    display: none;
+  }
+  .actions a[aria-label] svg {
+    display: block;
+  }
+}
+@media (max-width: 375px) {
+  .brand span {
+    display: none;
+  }
+  .header nav {
+    gap: 4px;
+  }
+  .actions > a {
+    padding: 8px;
+  }
+}

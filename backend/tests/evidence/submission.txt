@@ -1,0 +1,475 @@
+Krikbuzz Live | Release verification excerpts
+Linux x86_64, CPU quota 2, PostgreSQL and Redis on loopback, two authenticated local model processes.
+See TESTING.md for chronology, measured limitations and reproduction. npm update notices, private paths and browser console color warnings omitted.
+
+=== rc-install ===
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 498 packages in 26s
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   argon2@0.44.0 (install: cross-env ZERO_AR_DATE=1 node-gyp-build)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+=== rc-setup1 ===
+> setup
+> node backend/scripts/setup.js
+
+backend unset (some optional) DATABASE_URL, TEST_DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, LLM_BASE_URL, LLM_API_KEY, LLM_MODEL, MATCH_LLM_BASE_URL, MATCH_LLM_API_KEY, MATCH_LLM_MODEL, REDIS_URL, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, LLM_GROUP, MATCH_LLM_GROUP, CHAT_BACKUP_BASE_URL, CHAT_BACKUP_MODEL, CHAT_BACKUP_API_KEY, CHAT_BACKUP_GROUP
+
+=== rc-setup2 ===
+> setup
+> node backend/scripts/setup.js
+
+backend unset (some optional) DATABASE_URL, TEST_DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, LLM_BASE_URL, LLM_API_KEY, LLM_MODEL, MATCH_LLM_BASE_URL, MATCH_LLM_API_KEY, MATCH_LLM_MODEL, REDIS_URL, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, LLM_GROUP, MATCH_LLM_GROUP, CHAT_BACKUP_BASE_URL, CHAT_BACKUP_MODEL, CHAT_BACKUP_API_KEY, CHAT_BACKUP_GROUP
+
+=== rc-migrate ===
+> db:migrate
+> node backend/scripts/database.js migrate
+
+migrate complete
+
+=== rc-seed ===
+> db:seed
+> node backend/scripts/database.js seed
+
+seed complete
+
+=== installation and suite sequence ===
+Starting install
+install OK
+Starting setup1
+setup1 OK
+Starting setup2
+setup2 OK
+Starting migrate
+migrate OK
+Starting seed
+seed OK
+Starting lint
+lint OK
+Starting unit
+unit OK
+Starting build
+build OK
+Starting integration
+integration OK
+Starting browser
+browser OK
+Starting cluster
+cluster OK
+
+=== rc-lint ===
+> lint
+> eslint backend frontend && node backend/scripts/layout.js
+
+=== rc-unit ===
+> test
+> vitest run backend/tests/unit frontend/src
+
+
+ RUN  v4.1.12 <project>
+
+
+ Test Files  10 passed (10)
+      Tests  20 passed (20)
+   Start at  20:51:41
+   Duration  5.12s (transform 576ms, setup 0ms, import 2.09s, tests 3.42s, environment 1.31s)
+
+=== rc-build ===
+> build
+> npm run build -w frontend
+
+
+> build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1766 modules transformed.
+rendering chunks...
+computing gzip size...
+…
+dist/assets/index-BC_q1Cfs.js                       316.17 kB │ gzip: 102.90 kB
+✓ built in 10.51s
+
+=== rc-integration ===
+> test:integration
+> vitest run backend/tests/integration --testTimeout=35000
+
+
+ RUN  v4.1.12 <project>
+
+
+ Test Files  6 passed (6)
+      Tests  16 passed (16)
+   Start at  20:48:53
+   Duration  33.86s (transform 1.47s, setup 0ms, import 3.41s, tests 57.47s, environment 2ms)
+
+=== rc-browser ===
+> test:e2e
+> playwright test -c frontend/playwright.config.js
+
+
+Running 10 tests using 1 worker
+
+  ✓   1 frontend/tests/cooldown.spec.js:3:1 › provider cooldown keeps a draft and restores Retry once the timer expires (8.9s)
+  ✓   2 frontend/tests/match.spec.js:7:1 › mobile to desktop, keyboard focus, dark mode and match interactions (15.4s)
+  ✓   3 frontend/tests/match.spec.js:45:1 › signup returns to Predict, simultaneous tabs see new ranks and escaped chat, profile logout (24.4s)
+  ✓   4 frontend/tests/match.spec.js:94:1 › offline reload restores public scorecard then replays without a gap (6.6s)
+  ✓   5 frontend/tests/match.spec.js:115:1 › dictation permission errors leave typed questions available (2.5s)
+  ✓   6 frontend/tests/match.spec.js:130:1 › editable voice transcript and mobile landscape (3.2s)
+  ✓   7 frontend/tests/room.spec.js:27:1 › independent fans, guest history, retry and responsive chat (25.6s)
+  ✓   8 frontend/tests/room.spec.js:120:1 › catch up after 65 missed messages, preserve scroll, load earlier pages and jump to live (10.2s)
+  ✓   9 frontend/tests/room.spec.js:176:1 › sixth message has a countdown and a successful retry (14.0s)
+  ✓  10 frontend/tests/room.spec.js:193:1 › retains a draft on 503, renews a session on retry and wraps long names and messages (3.4s)
+
+  10 passed (2.0m)
+
+=== rc-cluster ===
+> test:cluster
+> node backend/scripts/cluster.js
+
+Chat: concurrent requests across gateways shared the fifth slot.
+Chat: 50 clients, 500 receipts, max 16 ms from PostgreSQL timestamp. No gaps, duplicates or misordering. Ball feed progressed.
+Chat: all 10 messages recovered from restarted server.
+PASS: first process stopped after 8 surviving stream through 13 reconnected stream through 13 Redis wake signals 34
+
+=== development and production launches ===
+live via socket 78
+dev health, three deep links, progression and live WebSocket passed
+live via socket 80
+start health, three deep links, progression and live WebSocket passed
+
+=== 50 listeners, one and two gateways ===
+{"status":"ok"}
+SPA / OK
+SPA /matches/demo/chat OK
+SPA /matches/demo/scorecard OK
+SPA /matches/demo/ask OK
+
+> test:realtime
+> node backend/scripts/load.js http://127.0.0.1:17554 demo
+
+Window 3 to 32
+{
+  samples: 1500,
+  missing: 0,
+  duplicates: 0,
+  gaps: 0,
+  p50: 19,
+  p95: 210,
+  p99: 232,
+  max: 232,
+  maxGap: 2257,
+  minGap: 2014,
+  uncertainty: 2.5,
+  bytes: 2059
+}
+PASS: 5 reconnects followed by live delivery
+
+> test:realtime
+> node backend/scripts/load.js http://127.0.0.1:17554 demo http://127.0.0.1:17555
+
+Window 41 to 70
+{
+  samples: 1500,
+  missing: 0,
+  duplicates: 0,
+  gaps: 0,
+  p50: 47,
+  p95: 133,
+  p99: 143,
+  max: 144,
+  maxGap: 2352,
+  minGap: 2007,
+  uncertainty: 4.5,
+  bytes: 2413
+}
+PASS: 5 reconnects followed by live delivery
+
+=== doctor without provider settings - expected failure ===
+> doctor:ai
+> node backend/scripts/doctor.js
+
+Configuration only. No messages sent. No account quota checked.
+┌────────────┬────────┐
+│ (index)    │ Values │
+├────────────┼────────┤
+│ moderation │ false  │
+│ backup     │ false  │
+│ shared     │ false  │
+│ match      │ false  │
+│ compact    │ false  │
+│ chatOnly   │ false  │
+└────────────┴────────┘
+Missing LLM_BASE_URL, LLM_API_KEY and LLM_MODEL.
+Match AI is disabled or unconfigured.
+To verify real access, run npm run test:ai explicitly. This consumes inference capacity.
+
+=== rc-doctor ===
+> local
+> node backend/scripts/local.js doctor:ai
+
+
+> doctor:ai
+> node backend/scripts/doctor.js
+
+Configuration only. No messages sent. No account quota checked.
+┌────────────┬────────┐
+│ (index)    │ Values │
+├────────────┼────────┤
+│ moderation │ true   │
+│ backup     │ false  │
+│ shared     │ false  │
+│ match      │ true   │
+│ compact    │ true   │
+│ chatOnly   │ false  │
+└────────────┴────────┘
+To verify real access, run npm run test:ai explicitly. This consumes inference capacity.
+
+=== rc-quick ===
+> local
+> node backend/scripts/local.js test:ai --quick-chat
+
+
+> test:ai
+> node backend/scripts/smoke.js --quick-chat
+
+Fan Chat moderation approved one test message. No message was posted.
+
+=== rc-full ===
+> local
+> node backend/scripts/local.js test:ai
+
+
+> test:ai
+> node backend/scripts/smoke.js
+
+Verified real provider for moderation, commentary, highlights and question parsing.
+
+=== rc-samples ===
+> local
+> node backend/scripts/local.js test:ai --chat
+
+
+> test:ai
+> node backend/scripts/smoke.js --chat
+
+Allowed chat sample 1 of 10
+Allowed chat sample 2 of 10
+Allowed chat sample 3 of 10
+Allowed chat sample 4 of 10
+Allowed chat sample 5 of 10
+Allowed chat sample 6 of 10
+Allowed chat sample 7 of 10
+Allowed chat sample 8 of 10
+Allowed chat sample 9 of 10
+Allowed chat sample 10 of 10
+Verified moderation of multilingual chat, emoji and a targeted threat.
+
+=== rc-safety ===
+> local
+> node backend/scripts/local.js test:ai --safety
+
+
+> test:ai
+> node backend/scripts/smoke.js --safety
+
+Safety case 1 of 9 passed
+Safety case 2 of 9 passed
+Safety case 3 of 9 passed
+Safety case 4 of 9 passed
+Safety case 5 of 9 passed
+Safety case 6 of 9 passed
+Safety case 7 of 9 passed
+Safety case 8 of 9 passed
+Safety case 9 of 9 passed
+
+=== real intent rerun A ===
+> local
+> node backend/scripts/local.js test:ai --scope
+
+
+> test:ai
+> node backend/scripts/smoke.js --scope
+
+Classified Who is the top scorer? top
+Classified Current score? score
+Classified How many runs did Arjun Rao score? player
+Classified Who has taken the most wickets? bowler
+Classified Run rate? rate
+Classified What happened on the last ball? last
+Classified What is the score in the first innings? score
+Classified How many runs in over 2? over
+Classified Target? target
+Classified How many wickets have fallen? wickets
+Classified Required run rate? required
+Classified How many boundaries? boundaries
+
+=== real intent rerun B ===
+> local
+> node backend/scripts/local.js test:ai --scope
+
+
+> test:ai
+> node backend/scripts/smoke.js --scope
+
+Classified Who is the top scorer? top
+Classified Current score? score
+Classified How many runs did Arjun Rao score? player
+Classified Who has taken the most wickets? bowler
+Classified Run rate? rate
+Classified What happened on the last ball? last
+Classified What is the score in the first innings? score
+Classified How many runs in over 2? over
+Classified Target? target
+Classified How many wickets have fallen? wickets
+Classified Required run rate? required
+Classified How many boundaries? boundaries
+
+=== rc-provider ===
+> local
+> node backend/scripts/local.js test:chat:provider
+
+
+> test:chat:provider
+> node backend/scripts/verifyChat.js
+
+PASS: two browser accounts, both posts received once, threat rejected with 422, only approved messages persisted.
+
+=== cold 30-ball full AI run ===
+> local
+> node backend/scripts/local.js test:ai:mixed
+
+
+> test:ai:mixed
+> node backend/scripts/mixed.js
+
+30 deliveries at 2s, about 1–2 minutes and 38 model calls plus retries.
+Chat 201 9237ms submit through peer display
+Chat 201 4915ms submit through peer display
+Ball 10 pending 1
+Ask AI 10 Game 1 · match so far — Arjun Rao — 21 runs.
+Chat 422 threat withheld
+Ball 20 pending 2
+Chat 201 2970ms submit through peer display
+Chat 201 2660ms submit through peer display
+Ask AI 26 Game 1 · match so far — Arjun Rao — 21 runs.
+Outcomes [
+  { kind: 'summary', outcome: 'AI', n: 1, retries: '2' },
+  { kind: 'commentary', outcome: 'AI', n: 30, retries: '2' }
+]
+Timings in ms {"input":61270,"depthAtStop":3,"trend":[1,2],"drain":4249,"maxGap":2222,"firstChat":9237,"laterChats":{"n":3,"p50":2970,"p95":4915,"max":4915},"allChats":{"n":4,"p50":2970,"p95":9237,"max":9237},"commitToPatch":{"n":30,"p50":2794,"p95":5397,"max":12616}}
+Provider totals {"topology":{"moderation":true,"backup":false,"shared":false,"match":true,"compact":true,"chatOnly":false},"moderation":{"configured":true,"slots":1,"active":0,"waitingHere":0,"cooldownSeconds":0,"features":{"moderation":{"calls":6,"errors":1,"reason":"timeout","totalMs":18635,"inputTokens":662,"lastFailure":1798318327148,"lastSuccess":1798318368774,"meteredCalls":5,"outputTokens":30,"meanMs":3106,"recent":true}}},"secondary":{"configured":false},"matchTasks":{"configured":true,"slots":2,"active":0,"waitingHere":0,"cooldownSeconds":0,"features":{"ask":{"calls":2,"errors":0,"totalMs":6590,"inputTokens":224,"lastSuccess":1798318374548,"meteredCalls":2,"outputTokens":12,"meanMs":3295,"recent":true},"summary":{"calls":1,"errors":0,"totalMs":5003,"inputTokens":109,"lastSuccess":1798318375332,"meteredCalls":1,"outputTokens":14,"meanMs":5003,"recent":true},"commentary":{"calls":30,"errors":0,"totalMs":54946,"inputTokens":2653,"lastSuccess":1798318383169,"meteredCalls":30,"outputTokens":384,"meanMs":1832,"recent":true}}}}
+Highlights {
+  lines: [ '0 extras.', '23 runs for 10 wickets.', '20 legal deliveries.' ],
+  status: 'AI'
+}
+PASS: mixed full AI with 30 deliveries and 1 completed innings
+
+=== warm 30-ball full AI run ===
+> local
+> node backend/scripts/local.js test:ai:mixed
+
+
+> test:ai:mixed
+> node backend/scripts/mixed.js
+
+30 deliveries at 2s, about 1–2 minutes and 38 model calls plus retries.
+Chat 201 2677ms submit through peer display
+Chat 201 1906ms submit through peer display
+Ball 10 pending 1
+Ask AI 10 Game 1 · match so far — Arjun Rao — 21 runs.
+Chat 422 threat withheld
+Ball 20 pending 4
+Chat 201 3274ms submit through peer display
+Chat 201 2684ms submit through peer display
+Ask AI 26 Game 1 · match so far — Arjun Rao — 21 runs.
+Outcomes [
+  { kind: 'summary', outcome: 'AI', n: 1, retries: '1' },
+  { kind: 'commentary', outcome: 'AI', n: 30, retries: '5' }
+]
+Timings in ms {"input":62124,"depthAtStop":3,"trend":[1,4],"drain":4833,"maxGap":2395,"firstChat":2677,"laterChats":{"n":3,"p50":2684,"p95":3274,"max":3274},"allChats":{"n":4,"p50":2677,"p95":3274,"max":3274},"commitToPatch":{"n":30,"p50":3077,"p95":9904,"max":22165}}
+Provider totals {"topology":{"moderation":true,"backup":false,"shared":false,"match":true,"compact":true,"chatOnly":false},"moderation":{"configured":true,"slots":1,"active":0,"waitingHere":0,"cooldownSeconds":0,"features":{"moderation":{"calls":5,"errors":0,"totalMs":12863,"inputTokens":662,"lastSuccess":1798318576240,"meteredCalls":5,"outputTokens":30,"meanMs":2573,"recent":true}}},"secondary":{"configured":false},"matchTasks":{"configured":true,"slots":2,"active":0,"waitingHere":0,"cooldownSeconds":0,"features":{"ask":{"calls":2,"errors":0,"totalMs":2670,"inputTokens":224,"lastSuccess":1798318579488,"meteredCalls":2,"outputTokens":12,"meanMs":1335,"recent":true},"summary":{"calls":1,"errors":0,"totalMs":3529,"inputTokens":109,"lastSuccess":1798318578486,"meteredCalls":1,"outputTokens":14,"meanMs":3529,"recent":true},"commentary":{"calls":30,"errors":0,"totalMs":53258,"inputTokens":2653,"lastSuccess":1798318591399,"meteredCalls":30,"outputTokens":384,"meanMs":1775,"recent":true}}}}
+Highlights {
+  lines: [ '0 extras.', '23 runs for 10 wickets.', '20 legal deliveries.' ],
+  status: 'AI'
+}
+PASS: mixed full AI with 30 deliveries and 1 completed innings
+
+=== sustained random game to rollover ===
+> local
+> node backend/scripts/local.js test:ai:mixed --long
+
+
+> test:ai:mixed
+> node backend/scripts/mixed.js --long
+
+Full random game through rollover, typically 8–10 minutes and 250–320 model calls plus retries.
+Chat 201 1969ms submit through peer display
+Chat 201 2066ms submit through peer display
+Ball 10 pending 1
+Ask AI 10 Game 1 · match so far — Kabir Shah — 10 runs.
+Chat 422 threat withheld
+Ball 20 pending 1
+Chat 201 2307ms submit through peer display
+Chat 201 2079ms submit through peer display
+Ask AI 26 Game 1 · match so far — Kabir Shah — 14 runs.
+Ball 30 pending 1
+Ball 40 pending 1
+Ball 50 pending 3
+Ball 60 pending 1
+Chat 201 3487ms submit through peer display
+Ball 70 pending 1
+Ball 80 pending 1
+Ball 90 pending 2
+Ball 100 pending 1
+Chat 201 2467ms submit through peer display
+Ball 110 pending 1
+Ball 120 pending 2
+Ball 130 pending 5
+Ball 140 pending 3
+Ball 150 pending 1
+Chat 201 2197ms submit through peer display
+Ball 160 pending 2
+Ball 170 pending 1
+Ball 180 pending 3
+Ball 190 pending 1
+Ball 200 pending 2
+Ball 210 pending 6
+Ball 220 pending 7
+Ball 230 pending 4
+Ball 240 pending 2
+Outcomes [
+  { kind: 'summary', outcome: 'AI', n: 2, retries: '0' },
+  { kind: 'commentary', outcome: 'AI', n: 246, retries: '25' }
+]
+Timings in ms {"input":517350,"depthAtStop":2,"trend":[1,1,1,1,3,1,1,1,2,1,1,2,5,3,1,2,1,3,1,2,6,7,4,2],"drain":3208,"maxGap":2340,"firstChat":1969,"laterChats":{"n":6,"p50":2197,"p95":3487,"max":3487},"allChats":{"n":7,"p50":2197,"p95":3487,"max":3487},"commitToPatch":{"n":246,"p50":2014,"p95":12537,"max":29798}}
+Provider totals {"topology":{"moderation":true,"backup":false,"shared":false,"match":true,"compact":true,"chatOnly":false},"moderation":{"configured":true,"slots":1,"active":0,"waitingHere":0,"cooldownSeconds":0,"features":{"moderation":{"calls":8,"errors":0,"totalMs":17865,"lastSuccess":1798317835069,"meanMs":2233,"recent":true}}},"secondary":{"configured":false},"matchTasks":{"configured":true,"slots":2,"active":0,"waitingHere":0,"cooldownSeconds":0,"features":{"ask":{"calls":2,"errors":0,"totalMs":2043,"lastSuccess":1798317572607,"meanMs":1022,"recent":false},"summary":{"calls":2,"errors":0,"totalMs":7211,"lastSuccess":1798318037631,"meanMs":3606,"recent":true},"commentary":{"calls":246,"errors":0,"totalMs":395627,"lastSuccess":1798318039049,"meanMs":1608,"recent":true}}}}
+Highlights {
+  lines: [ '5 extras.', '165 runs for 3 wickets.', '120 legal deliveries.' ],
+  status: 'AI'
+}
+Highlights {
+  lines: [ '1 extras.', '170 runs for 4 wickets.', '119 legal deliveries.' ],
+  status: 'AI'
+}
+PASS: mixed full AI with 246 deliveries and 2 completed innings
+
+=== audit ===
+found 0 vulnerabilities
+
+=== integration rerun after independent retry check ===
+> test:integration
+> vitest run backend/tests/integration --testTimeout=35000
+
+
+ RUN  v4.1.12 <project>
+
+
+ Test Files  6 passed (6)
+      Tests  16 passed (16)
+   Start at  12:04:06
+   Duration  40.61s (transform 3.02s, setup 0ms, import 5.48s, tests 64.85s, environment 2ms)

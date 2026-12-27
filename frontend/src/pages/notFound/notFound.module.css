@@ -1,0 +1,6 @@
+.wrap {
+  display: grid;
+  place-items: center;
+  gap: 18px;
+  margin: 12vh auto;
+}

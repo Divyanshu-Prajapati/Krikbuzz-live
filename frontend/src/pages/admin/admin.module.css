@@ -1,0 +1,17 @@
+.admin {
+  display: grid;
+  gap: 16px;
+  max-width: 680px;
+  margin: auto;
+  border-radius: 16px;
+  padding: 24px;
+  background: var(--surface);
+}
+.service {
+  margin-block: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}

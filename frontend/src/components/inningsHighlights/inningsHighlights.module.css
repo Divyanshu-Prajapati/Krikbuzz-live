@@ -1,0 +1,9 @@
+.lines {
+  display: grid;
+  gap: 7px;
+  padding-left: 23px;
+}
+.lines li::marker {
+  color: var(--brand);
+  font-weight: 700;
+}

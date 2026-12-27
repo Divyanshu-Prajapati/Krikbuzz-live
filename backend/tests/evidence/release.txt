@@ -1,0 +1,169 @@
+Krikbuzz Live — local verification, application commit a89cbbe
+See TESTING.md for reproduction, scope and manual checks.
+
+Fresh extraction, npm ci, repeated setup, migration and seed.
+Disposable PostgreSQL URLs were supplied after checking the blank templates.
+
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 498 packages in 11s
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   argon2@0.44.0 (install: cross-env ZERO_AR_DATE=1 node-gyp-build)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> setup
+> node backend/scripts/setup.js
+
+backend unset (some optional) DATABASE_URL, TEST_DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, LLM_BASE_URL, LLM_API_KEY, LLM_MODEL, MATCH_LLM_BASE_URL, MATCH_LLM_API_KEY, MATCH_LLM_MODEL, REDIS_URL, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT
+
+> setup
+> node backend/scripts/setup.js
+
+backend unset (some optional) DATABASE_URL, TEST_DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, LLM_BASE_URL, LLM_API_KEY, LLM_MODEL, MATCH_LLM_BASE_URL, MATCH_LLM_API_KEY, MATCH_LLM_MODEL, REDIS_URL, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT
+Repeated setup preserved generated credentials and blank database URL.
+
+> db:migrate
+> node backend/scripts/database.js migrate
+
+migrate complete
+
+> db:seed
+> node backend/scripts/database.js seed
+
+seed complete
+
+An initial lint check flagged a combined emoji character class. After correcting it
+the source was refreshed in the clean installation. The passing rerun follows.
+The integration, cluster and browser suites use a controlled provider fixture.
+
+> lint
+> eslint backend frontend && node backend/scripts/layout.js
+
+
+> test
+> vitest run backend/tests/unit frontend/src
+
+
+ RUN  v4.1.12 /workspace/scratch/krikbuzz-release-check/krikbuzz
+
+
+ Test Files  6 passed (6)
+      Tests  12 passed (12)
+   Start at  14:38:09
+   Duration  3.88s (transform 544ms, setup 0ms, import 1.29s, tests 2.39s, environment 1.13s)
+
+
+> build
+> npm run build -w frontend
+
+
+> build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1766 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                       0.69 kB │ gzip:   0.39 kB
+dist/sw.js                                            2.10 kB
+dist/assets/inter-latin-wght-normal-B-_oQOMI.woff2   48.37 kB
+dist/assets/index-DeZ1VRb4.css                       28.55 kB │ gzip:   6.96 kB
+dist/assets/index-BneMW3Zg.js                       314.17 kB │ gzip: 102.20 kB
+✓ built in 7.87s
+
+> test:integration
+> vitest run backend/tests/integration --testTimeout=35000
+
+
+ RUN  v4.1.12 /workspace/scratch/krikbuzz-release-check/krikbuzz
+
+
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  14:38:23
+   Duration  14.85s (transform 1.35s, setup 0ms, import 1.48s, tests 20.79s, environment 0ms)
+
+
+> test:cluster
+> node backend/scripts/cluster.js
+
+Chat: 50 clients, 500 receipts, max 24 ms from PostgreSQL timestamp. No gaps, duplicates or misordering. Ball feed progressed.
+Chat: all 10 messages recovered from restarted server.
+PASS: first process stopped after 9 surviving stream through 14 reconnected stream through 14 Redis wake signals 47
+
+> test:e2e
+> playwright test -c frontend/playwright.config.js
+
+[WebServer] (node:27733) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:27802) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 frontend/tests/cooldown.spec.js:3:1 › provider cooldown keeps a draft and restores Retry once the timer expires (5.6s)
+  ✓   2 frontend/tests/match.spec.js:7:1 › mobile to desktop, keyboard focus, dark mode and match interactions (5.2s)
+  ✓   3 frontend/tests/match.spec.js:45:1 › signup returns to Predict, simultaneous tabs see new ranks and escaped chat, profile logout (16.6s)
+  ✓   4 frontend/tests/match.spec.js:78:1 › offline reload restores public scorecard then replays without a gap (6.9s)
+  ✓   5 frontend/tests/match.spec.js:99:1 › dictation permission errors leave typed questions available (1.7s)
+  ✓   6 frontend/tests/match.spec.js:114:1 › editable voice transcript and mobile landscape (2.5s)
+  ✓   7 frontend/tests/room.spec.js:27:1 › independent fans, guest history, retry and responsive chat (20.2s)
+  ✓   8 frontend/tests/room.spec.js:120:1 › catch up after 65 missed messages, preserve scroll, load earlier pages and jump to live (8.5s)
+  ✓   9 frontend/tests/room.spec.js:176:1 › sixth message has a countdown and a successful retry (13.6s)
+  ✓  10 frontend/tests/room.spec.js:193:1 › retains a draft on 503, renews a session on retry and wraps long names and messages (4.9s)
+
+  10 passed (1.5m)
+
+Ball delivery, 50 clients on two local gateways, AI disabled. Timing in ms.
+The results below do not establish performance on a public URL.
+
+> test:realtime
+> node backend/scripts/load.js http://127.0.0.1:4051 demo http://127.0.0.1:4052
+
+Window 695 to 724
+{
+  samples: 1500,
+  missing: 0,
+  duplicates: 0,
+  gaps: 0,
+  p50: 17.5,
+  p95: 96.5,
+  p99: 103.5,
+  max: 104.5,
+  maxGap: 2228,
+  minGap: 2010,
+  uncertainty: 3,
+  bytes: 2583
+}
+PASS: 5 reconnects followed by live delivery
+
+Real inference checks with local Qwen2.5-1.5B-Instruct Q4_K_M via llama.cpp build 13721.
+The two-fan browser check used signed-in accounts and PostgreSQL. No Groq account was tested.
+
+> test:ai
+> node backend/scripts/smoke.js
+
+Verified real provider for moderation, commentary, highlights and question parsing.
+
+> test:ai
+> node backend/scripts/smoke.js --chat
+
+Allowed chat sample 1 of 10
+Allowed chat sample 2 of 10
+Allowed chat sample 3 of 10
+Allowed chat sample 4 of 10
+Allowed chat sample 5 of 10
+Allowed chat sample 6 of 10
+Allowed chat sample 7 of 10
+Allowed chat sample 8 of 10
+Allowed chat sample 9 of 10
+Allowed chat sample 10 of 10
+Verified moderation of multilingual chat, emoji and a targeted threat.
+
+> test:chat:provider
+> node backend/scripts/verifyChat.js
+
+PASS: two browser accounts, both posts received once, threat rejected with 422, only approved messages persisted.

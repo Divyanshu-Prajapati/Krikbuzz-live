@@ -1,0 +1,46 @@
+.list {
+  list-style: none;
+  padding: 0 20px;
+}
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  font-size: 14px;
+}
+.list li + li {
+  border-top: 1px solid var(--line);
+}
+.list span {
+  border-radius: 50%;
+  background: var(--soft);
+  min-width: 30px;
+  text-align: center;
+  padding: 4px;
+  color: var(--muted);
+  font-weight: 660;
+}
+.list li:first-child span {
+  background: #fff0bd;
+  color: #8b4d0c;
+}
+.list b {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--brand);
+}
+.list small {
+  display: block;
+}
+.me,
+.note {
+  padding: 14px 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.me {
+  background: var(--wash);
+  color: var(--brand);
+  font-weight: 650;
+}
